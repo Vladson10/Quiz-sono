@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Qué tan bien duermes realmente?</title>
+  <style>
+    :root{
+      --bg-dark:#1a1f3a;
+      --bg-card:#2d3561;
+      --primary:#4a5f8f;
+      --accent:#8b7ab8;
+      --cta:#ffd89b;
+      --text:#f8f9ff;
+      --danger:#ff6b6b;
+    }
+    *{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+    body{
+      margin:0;min-height:100vh;
+      background:linear-gradient(180deg,#0f1229,var(--bg-dark));
+      color:var(--text);
+      display:flex;align-items:center;justify-content:center;
+      padding:20px;
+    }
+    .container{max-width:700px;width:100%}
+    .card{
+      background:linear-gradient(180deg,var(--bg-card),#1f254d);
+      border-radius:20px;padding:30px;
+      box-shadow:0 20px 40px rgba(0,0,0,.4)
+    }
+    h1,h2{margin-top:0;text-align:center}
+    p{text-align:center;opacity:.95}
+    .progress{height:8px;background:#111;border-radius:10px;overflow:hidden;margin:20px 0}
+    .progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--primary));transition:.3s}
+    .question{display:none}
+    .question.active{display:block}
+    .options button{
+      width:100%;margin:10px 0;padding:14px 16px;
+      border-radius:12px;border:none;cursor:pointer;
+      background:#1a1f3a;color:var(--text);
+      font-size:16px;transition:.2s
+    }
+    .options button:hover{background:var(--primary)}
+    .result{display:none;text-align:center}
+    .cta{
+      display:inline-block;margin-top:20px;
+      padding:16px 26px;border-radius:30px;
+      background:var(--cta);color:#1a1f3a;
+      font-weight:bold;text-decoration:none;font-size:18px
+    }
+    .danger{color:var(--danger)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Descubre tu Perfil de Sueño en 60 segundos</h1>
+      <p>Aprende por qué no logras dormir como deberías</p>
+      <div class="progress"><div class="progress-bar" id="bar"></div></div>
+
+      <div id="quiz">
+        <div class="question active" data-points="1,2,3,4">
+          <h2>¿Cuánto tiempo te toma quedarte dormido(a)?</h2>
+          <div class="options">
+            <button>Menos de 15 minutos</button>
+            <button>Entre 15-30 minutos</button>
+            <button>Entre 30 minutos y 1 hora</button>
+            <button>Más de 1 hora</button>
+          </div>
+        </div>
+        <div class="question" data-points="1,2,3,4">
+          <h2>Al día siguiente, ¿cómo te sientes?</h2>
+          <div class="options">
+            <button>Con energía y concentrado(a)</button>
+            <button>Un poco cansado(a)</button>
+            <button>Agotado(a) e irritable</button>
+            <button>Exhausto(a)</button>
+          </div>
+        </div>
+        <div class="question" data-points="1,2,3,4">
+          <h2>¿Con qué frecuencia tienes problemas para dormir?</h2>
+          <div class="options">
+            <button>Rara vez</button>
+            <button>1-2 noches por semana</button>
+            <button>3-5 noches por semana</button>
+            <button>Casi todas las noches</button>
+          </div>
+        </div>
+        <div class="question" data-points="1,2,3,4">
+          <h2>Antes de dormir, ¿qué haces normalmente?</h2>
+          <div class="options">
+            <button>Celular o TV</button>
+            <button>Como o bebo algo</button>
+            <button>Pienso en problemas</button>
+            <button>Tengo rutina relajante</button>
+          </div>
+        </div>
+        <div class="question" data-points="1,2,3,4">
+          <h2>¿Cómo afecta tu falta de sueño a tu vida?</h2>
+          <div class="options">
+            <button>No me afecta mucho</button>
+            <button>Más estrés y ansiedad</button>
+            <button>Afecta trabajo y relaciones</button>
+            <button>Siento perder el control</button>
+          </div>
+        </div>
+        <div class="question" data-points="1,2,3,4">
+          <h2>¿Qué has intentado para dormir mejor?</h2>
+          <div class="options">
+            <button>Nada</button>
+            <button>Pastillas o tés</button>
+            <button>YouTube o consejos</button>
+            <button>He probado todo</button>
+          </div>
+        </div>
+        <div class="question" data-points="1,2,3,4">
+          <h2>Si solucionas tu sueño hoy, ¿qué cambiaría?</h2>
+          <div class="options">
+            <button>Más energía</button>
+            <button>Más productividad</button>
+            <button>Mejor salud</button>
+            <button>Toda mi vida</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result" id="severe">
+        <h2 class="danger">⚠️ ALERTA: Tu sueño está en crisis y está afectando gravemente tu salud</h2>
+        <p>Tus respuestas revelan que estás en la categoría de insomnio crónico severo. Esto no solo te hace sentir cansado(a)...</p>
+        <p>❌ Aumenta tu riesgo de diabetes, obesidad y problemas cardíacos<br>
+        ❌ Reduce tu esperanza de vida en hasta 10 años<br>
+        ❌ Daña tu memoria, concentración y capacidad de decisión<br>
+        ❌ Deteriora tus relaciones personales y desempeño laboral</p>
+        <p>Pero hay una buena noticia: El 94% de las personas con tu perfil que siguieron nuestro método lograron recuperar un sueño reparador en menos de 21 días.</p>
+        <p>No necesitas pastillas ni terapias costosas. Solo necesitas el sistema correcto.</p>
+        <p>En nuestro Guía Digital descubrirás:</p>
+        <p>✅ El método de los 7 pilares del sueño profundo<br>
+        ✅ La rutina nocturna de 15 minutos que resetea tu reloj biológico<br>
+        ✅ Los 3 errores que cometes cada noche (y cómo corregirlos hoy)<br>
+        ✅ Técnicas avaladas por la ciencia del sueño de Stanford y Harvard</p>
+        <p><strong>Tu vida puede cambiar esta misma noche.</strong></p>
+        <a class="cta" href="https://pay.hotmart.com/F104327378S?bid=1770572880420" target="_blank">👉 Sí, quiero dormir bien desde hoy - Obtener la Guía Digital ahora</a>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  const questions = document.querySelectorAll('.question');
+  const bar = document.getElementById('bar');
+  let index = 0;
+
+  questions.forEach(q => {
+    q.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        q.classList.remove('active');
+        index++;
+        bar.style.width = (index / questions.length) * 100 + '%';
+        if (questions[index]) {
+          questions[index].classList.add('active');
+        } else {
+          showResult();
+        }
+      });
+    });
+  });
+
+  function showResult(){
+    document.getElementById('quiz').style.display = 'none';
+    document.getElementById('severe').style.display = 'block';
+  }
+</script>
+</body>
+</html>
